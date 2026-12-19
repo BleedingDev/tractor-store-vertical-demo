@@ -29,52 +29,44 @@ export const createExploreClient = (options: ExploreClientOptions = {}) =>
 export const listExplore = (
   options: ExploreClientOptions & { limit?: number } = {}
 ) =>
-  runEffectRequest(
-    Effect.flatMap(
-      makeExploreClient({
-        ...options,
-        operationContext:
-          options.operationContext ?? exploreOperationContexts.list,
-      }),
-      (client) => client.explore.list({ query: { limit: options.limit } })
-    )
+  makeExploreClient({
+    ...options,
+    operationContext: options.operationContext ?? exploreOperationContexts.list,
+  }).pipe(
+    Effect.flatMap((client) =>
+      client.explore.list({ query: { limit: options.limit } })
+    ),
+    runEffectRequest
   );
 
 export const getExploreReadiness = (options: ExploreClientOptions = {}) =>
-  runEffectRequest(
-    Effect.flatMap(
-      makeExploreClient({
-        ...options,
-        operationContext:
-          options.operationContext ?? exploreOperationContexts.readiness,
-      }),
-      (client) => client.foundation.readiness({})
-    )
+  makeExploreClient({
+    ...options,
+    operationContext:
+      options.operationContext ?? exploreOperationContexts.readiness,
+  }).pipe(
+    Effect.flatMap((client) => client.foundation.readiness({})),
+    runEffectRequest
   );
 
 export const getExplore = (id: string, options: ExploreClientOptions = {}) =>
-  runEffectRequest(
-    Effect.flatMap(
-      makeExploreClient({
-        ...options,
-        operationContext:
-          options.operationContext ?? exploreOperationContexts.get,
-      }),
-      (client) => client.explore.get({ params: { id } })
-    )
+  makeExploreClient({
+    ...options,
+    operationContext: options.operationContext ?? exploreOperationContexts.get,
+  }).pipe(
+    Effect.flatMap((client) => client.explore.get({ params: { id } })),
+    runEffectRequest
   );
 
 export const createExplore = (
   title: string,
   options: ExploreClientOptions = {}
 ) =>
-  runEffectRequest(
-    Effect.flatMap(
-      makeExploreClient({
-        ...options,
-        operationContext:
-          options.operationContext ?? exploreOperationContexts.create,
-      }),
-      (client) => client.explore.create({ payload: { title } })
-    )
+  makeExploreClient({
+    ...options,
+    operationContext:
+      options.operationContext ?? exploreOperationContexts.create,
+  }).pipe(
+    Effect.flatMap((client) => client.explore.create({ payload: { title } })),
+    runEffectRequest
   );

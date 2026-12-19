@@ -29,52 +29,44 @@ export const createDecideClient = (options: DecideClientOptions = {}) =>
 export const listDecide = (
   options: DecideClientOptions & { limit?: number } = {}
 ) =>
-  runEffectRequest(
-    Effect.flatMap(
-      makeDecideClient({
-        ...options,
-        operationContext:
-          options.operationContext ?? decideOperationContexts.list,
-      }),
-      (client) => client.decide.list({ query: { limit: options.limit } })
-    )
+  makeDecideClient({
+    ...options,
+    operationContext: options.operationContext ?? decideOperationContexts.list,
+  }).pipe(
+    Effect.flatMap((client) =>
+      client.decide.list({ query: { limit: options.limit } })
+    ),
+    runEffectRequest
   );
 
 export const getDecideReadiness = (options: DecideClientOptions = {}) =>
-  runEffectRequest(
-    Effect.flatMap(
-      makeDecideClient({
-        ...options,
-        operationContext:
-          options.operationContext ?? decideOperationContexts.readiness,
-      }),
-      (client) => client.foundation.readiness({})
-    )
+  makeDecideClient({
+    ...options,
+    operationContext:
+      options.operationContext ?? decideOperationContexts.readiness,
+  }).pipe(
+    Effect.flatMap((client) => client.foundation.readiness({})),
+    runEffectRequest
   );
 
 export const getDecide = (id: string, options: DecideClientOptions = {}) =>
-  runEffectRequest(
-    Effect.flatMap(
-      makeDecideClient({
-        ...options,
-        operationContext:
-          options.operationContext ?? decideOperationContexts.get,
-      }),
-      (client) => client.decide.get({ params: { id } })
-    )
+  makeDecideClient({
+    ...options,
+    operationContext: options.operationContext ?? decideOperationContexts.get,
+  }).pipe(
+    Effect.flatMap((client) => client.decide.get({ params: { id } })),
+    runEffectRequest
   );
 
 export const createDecide = (
   title: string,
   options: DecideClientOptions = {}
 ) =>
-  runEffectRequest(
-    Effect.flatMap(
-      makeDecideClient({
-        ...options,
-        operationContext:
-          options.operationContext ?? decideOperationContexts.create,
-      }),
-      (client) => client.decide.create({ payload: { title } })
-    )
+  makeDecideClient({
+    ...options,
+    operationContext:
+      options.operationContext ?? decideOperationContexts.create,
+  }).pipe(
+    Effect.flatMap((client) => client.decide.create({ payload: { title } })),
+    runEffectRequest
   );
