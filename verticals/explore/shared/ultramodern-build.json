@@ -8,8 +8,8 @@
     "sourceRevision": "workspace",
     "unitId": "tractor-store-vertical-demo/explore",
     "version": "0.1.0",
-    "buildMarker": "7e8c355387e706ed",
-    "build": "7e8c355387e706ed"
+    "buildMarker": "fc33265be45f05d8",
+    "build": "fc33265be45f05d8"
   },
   "kind": "ultramodern-build-artifact",
   "schemaVersion": 2,
@@ -23,8 +23,8 @@
       "sourceRevision": "workspace",
       "unitId": "tractor-store-vertical-demo/explore",
       "version": "0.1.0",
-      "buildMarker": "7e8c355387e706ed",
-      "build": "7e8c355387e706ed",
+      "buildMarker": "fc33265be45f05d8",
+      "build": "fc33265be45f05d8",
       "surface": "api"
     },
     "ui": {
@@ -36,15 +36,15 @@
       "sourceRevision": "workspace",
       "unitId": "tractor-store-vertical-demo/explore",
       "version": "0.1.0",
-      "buildMarker": "7e8c355387e706ed",
-      "build": "7e8c355387e706ed",
+      "buildMarker": "fc33265be45f05d8",
+      "build": "fc33265be45f05d8",
       "surface": "ui",
       "rendererIdentity": {
         "renderer": "react",
         "appId": "explore",
         "entryName": "index",
         "protocolVersion": 1,
-        "buildId": "7e8c355387e706ed"
+        "buildId": "fc33265be45f05d8"
       },
       "rendererProfile": {
         "renderer": "react",
@@ -59,9 +59,9 @@
         },
         "router": {
           "name": "react-router",
-          "version": "8.5.1",
+          "version": "8.5.5",
           "coreName": "react-router",
-          "coreVersion": "8.5.1"
+          "coreVersion": "8.5.5"
         }
       },
       "routerBindings": {
