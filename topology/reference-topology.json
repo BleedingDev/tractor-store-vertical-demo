@@ -43,7 +43,7 @@
       "unitId": "tractor-store-vertical-demo/shell-super-app",
       "packageName": "@tractor-store-vertical-demo/shell-super-app",
       "version": "0.1.0",
-      "buildMarker": "848ef6c92d3263bb",
+      "buildMarker": "925cdb4c3e211f15",
       "sourceRevision": "workspace"
     },
     "cloudflare": {
@@ -198,7 +198,7 @@
       "appId": "shell-super-app",
       "entryName": "index",
       "protocolVersion": 1,
-      "buildId": "848ef6c92d3263bb"
+      "buildId": "925cdb4c3e211f15"
     },
     "rendererIdentities": {
       "index": {
@@ -206,7 +206,7 @@
         "appId": "shell-super-app",
         "entryName": "index",
         "protocolVersion": 1,
-        "buildId": "848ef6c92d3263bb"
+        "buildId": "925cdb4c3e211f15"
       }
     },
     "rendererProfile": {
@@ -222,9 +222,9 @@
       },
       "router": {
         "name": "react-router",
-        "version": "8.5.1",
+        "version": "8.5.5",
         "coreName": "react-router",
-        "coreVersion": "8.5.1"
+        "coreVersion": "8.5.5"
       }
     },
     "routerBindings": {
@@ -291,7 +291,7 @@
           "unitId": "tractor-store-vertical-demo/explore",
           "packageName": "@tractor-store-vertical-demo/explore",
           "version": "0.1.0",
-          "buildMarker": "7e8c355387e706ed",
+          "buildMarker": "fc33265be45f05d8",
           "sourceRevision": "workspace"
         },
         "exposes": {
@@ -359,7 +359,7 @@
             "runtimePackage": "@modern-js/plugin-bff-extensions/backend-federation-manifest/node",
             "expected": {
               "unitId": "tractor-store-vertical-demo/explore",
-              "buildMarker": "7e8c355387e706ed"
+              "buildMarker": "fc33265be45f05d8"
             }
           }
         },
@@ -387,7 +387,7 @@
         "unitId": "tractor-store-vertical-demo/explore",
         "packageName": "@tractor-store-vertical-demo/explore",
         "version": "0.1.0",
-        "buildMarker": "7e8c355387e706ed",
+        "buildMarker": "fc33265be45f05d8",
         "sourceRevision": "workspace"
       },
       "api": {
@@ -621,7 +621,7 @@
         "appId": "explore",
         "entryName": "index",
         "protocolVersion": 1,
-        "buildId": "7e8c355387e706ed"
+        "buildId": "fc33265be45f05d8"
       },
       "rendererIdentities": {
         "index": {
@@ -629,7 +629,7 @@
           "appId": "explore",
           "entryName": "index",
           "protocolVersion": 1,
-          "buildId": "7e8c355387e706ed"
+          "buildId": "fc33265be45f05d8"
         }
       },
       "rendererProfile": {
@@ -645,9 +645,9 @@
         },
         "router": {
           "name": "react-router",
-          "version": "8.5.1",
+          "version": "8.5.5",
           "coreName": "react-router",
-          "coreVersion": "8.5.1"
+          "coreVersion": "8.5.5"
         }
       },
       "routerBindings": {
@@ -724,7 +724,7 @@
           "unitId": "tractor-store-vertical-demo/decide",
           "packageName": "@tractor-store-vertical-demo/decide",
           "version": "0.1.0",
-          "buildMarker": "c4d96c3406eecf6d",
+          "buildMarker": "b21d3baa50f99eb2",
           "sourceRevision": "workspace"
         },
         "exposes": {
@@ -792,7 +792,7 @@
             "runtimePackage": "@modern-js/plugin-bff-extensions/backend-federation-manifest/node",
             "expected": {
               "unitId": "tractor-store-vertical-demo/decide",
-              "buildMarker": "c4d96c3406eecf6d"
+              "buildMarker": "b21d3baa50f99eb2"
             }
           }
         },
@@ -820,7 +820,7 @@
         "unitId": "tractor-store-vertical-demo/decide",
         "packageName": "@tractor-store-vertical-demo/decide",
         "version": "0.1.0",
-        "buildMarker": "c4d96c3406eecf6d",
+        "buildMarker": "b21d3baa50f99eb2",
         "sourceRevision": "workspace"
       },
       "api": {
@@ -1054,7 +1054,7 @@
         "appId": "decide",
         "entryName": "index",
         "protocolVersion": 1,
-        "buildId": "c4d96c3406eecf6d"
+        "buildId": "b21d3baa50f99eb2"
       },
       "rendererIdentities": {
         "index": {
@@ -1062,7 +1062,7 @@
           "appId": "decide",
           "entryName": "index",
           "protocolVersion": 1,
-          "buildId": "c4d96c3406eecf6d"
+          "buildId": "b21d3baa50f99eb2"
         }
       },
       "rendererProfile": {
@@ -1078,9 +1078,9 @@
         },
         "router": {
           "name": "react-router",
-          "version": "8.5.1",
+          "version": "8.5.5",
           "coreName": "react-router",
-          "coreVersion": "8.5.1"
+          "coreVersion": "8.5.5"
         }
       },
       "routerBindings": {
@@ -1145,7 +1145,7 @@
           "unitId": "tractor-store-vertical-demo/checkout",
           "packageName": "@tractor-store-vertical-demo/checkout",
           "version": "0.1.0",
-          "buildMarker": "a6ca61d02fa6d3a2",
+          "buildMarker": "73a3e77945d9fffd",
           "sourceRevision": "workspace"
         },
         "exposes": {
@@ -1213,7 +1213,7 @@
             "runtimePackage": "@modern-js/plugin-bff-extensions/backend-federation-manifest/node",
             "expected": {
               "unitId": "tractor-store-vertical-demo/checkout",
-              "buildMarker": "a6ca61d02fa6d3a2"
+              "buildMarker": "73a3e77945d9fffd"
             }
           }
         },
@@ -1241,7 +1241,7 @@
         "unitId": "tractor-store-vertical-demo/checkout",
         "packageName": "@tractor-store-vertical-demo/checkout",
         "version": "0.1.0",
-        "buildMarker": "a6ca61d02fa6d3a2",
+        "buildMarker": "73a3e77945d9fffd",
         "sourceRevision": "workspace"
       },
       "api": {
@@ -1503,7 +1503,7 @@
         "appId": "checkout",
         "entryName": "index",
         "protocolVersion": 1,
-        "buildId": "a6ca61d02fa6d3a2"
+        "buildId": "73a3e77945d9fffd"
       },
       "rendererIdentities": {
         "index": {
@@ -1511,7 +1511,7 @@
           "appId": "checkout",
           "entryName": "index",
           "protocolVersion": 1,
-          "buildId": "a6ca61d02fa6d3a2"
+          "buildId": "73a3e77945d9fffd"
         }
       },
       "rendererProfile": {
@@ -1527,9 +1527,9 @@
         },
         "router": {
           "name": "react-router",
-          "version": "8.5.1",
+          "version": "8.5.5",
           "coreName": "react-router",
-          "coreVersion": "8.5.1"
+          "coreVersion": "8.5.5"
         }
       },
       "routerBindings": {
