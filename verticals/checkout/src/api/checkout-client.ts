@@ -29,55 +29,49 @@ export const createCheckoutClient = (options: CheckoutClientOptions = {}) =>
 export const listCheckout = (
   options: CheckoutClientOptions & { limit?: number } = {}
 ) =>
-  runEffectRequest(
-    Effect.flatMap(
-      makeCheckoutClient({
-        ...options,
-        operationContext:
-          options.operationContext ?? checkoutOperationContexts.list,
-      }),
-      (client) => client.checkout.list({ query: { limit: options.limit } })
-    )
+  makeCheckoutClient({
+    ...options,
+    operationContext:
+      options.operationContext ?? checkoutOperationContexts.list,
+  }).pipe(
+    Effect.flatMap((client) =>
+      client.checkout.list({ query: { limit: options.limit } })
+    ),
+    runEffectRequest
   );
 
 export const getCheckoutReadiness = (options: CheckoutClientOptions = {}) =>
-  runEffectRequest(
-    Effect.flatMap(
-      makeCheckoutClient({
-        ...options,
-        operationContext:
-          options.operationContext ?? checkoutOperationContexts.readiness,
-      }),
-      (client) => client.foundation.readiness({})
-    )
+  makeCheckoutClient({
+    ...options,
+    operationContext:
+      options.operationContext ?? checkoutOperationContexts.readiness,
+  }).pipe(
+    Effect.flatMap((client) => client.foundation.readiness({})),
+    runEffectRequest
   );
 
 export const getCheckout = (id: string, options: CheckoutClientOptions = {}) =>
-  runEffectRequest(
-    Effect.flatMap(
-      makeCheckoutClient({
-        ...options,
-        operationContext:
-          options.operationContext ?? checkoutOperationContexts.get,
-      }),
-      (client) => client.checkout.get({ params: { id } })
-    )
+  makeCheckoutClient({
+    ...options,
+    operationContext: options.operationContext ?? checkoutOperationContexts.get,
+  }).pipe(
+    Effect.flatMap((client) => client.checkout.get({ params: { id } })),
+    runEffectRequest
   );
 
 export const createCheckout = (
   sku: string,
   options: CheckoutClientOptions & { quantity?: number } = {}
 ) =>
-  runEffectRequest(
-    Effect.flatMap(
-      makeCheckoutClient({
-        ...options,
-        operationContext:
-          options.operationContext ?? checkoutOperationContexts.create,
-      }),
-      (client) =>
-        client.checkout.create({
-          payload: { quantity: options.quantity, sku },
-        })
-    )
+  makeCheckoutClient({
+    ...options,
+    operationContext:
+      options.operationContext ?? checkoutOperationContexts.create,
+  }).pipe(
+    Effect.flatMap((client) =>
+      client.checkout.create({
+        payload: { quantity: options.quantity, sku },
+      })
+    ),
+    runEffectRequest
   );
