@@ -1,4 +1,5 @@
 import { useModernI18n } from '@modern-js/plugin-i18n/runtime';
+import { Link } from '@modern-js/plugin-tanstack/runtime';
 import {
   findListedTractorBySlug,
   findTractorVariant,
@@ -66,12 +67,14 @@ export default function DecideProductPage({
             <ul className="decide:mt-10 decide:flex decide:list-none decide:flex-wrap decide:gap-6 decide:p-0">
               {variants.map((variant) => (
                 <li key={variant.sku}>
-                  <a
+                  <Link
                     aria-current={
                       variant.sku === selected.sku ? 'true' : undefined
                     }
                     className="decide:inline-flex decide:items-center decide:gap-2 decide:border-b decide:border-stone-950 decide:text-[1rem] decide:text-stone-950 decide:no-underline decide:focus-visible:outline decide:focus-visible:outline-2 decide:focus-visible:outline-offset-4 decide:focus-visible:outline-[#f6cf45]"
-                    href={`/${language}/tractors/${variant.slug}?sku=${variant.sku}`}
+                    params={{ lang: language, slug: variant.slug }}
+                    search={{ sku: variant.sku }}
+                    to="/$lang/tractors/$slug"
                   >
                     <span
                       aria-hidden="true"
@@ -81,7 +84,7 @@ export default function DecideProductPage({
                     {typeof variant.labelKey === 'string'
                       ? t(variant.labelKey)
                       : variant.variantLabel}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>

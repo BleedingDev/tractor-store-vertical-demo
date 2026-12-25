@@ -1,4 +1,5 @@
 import { useModernI18n } from '@modern-js/plugin-i18n/runtime';
+import { Link } from '@modern-js/plugin-tanstack/runtime';
 import type { JSX } from 'react';
 
 import {
@@ -6,6 +7,7 @@ import {
   classicProducts,
   responsiveImage,
   sizedImage,
+  tractorPath,
 } from '../tractor-data';
 
 const formatPrice = (price: number) =>
@@ -41,33 +43,39 @@ export default function ProductGrid(props: Record<string, never>): JSX.Element {
           className="explore:flex explore:flex-wrap explore:items-center explore:gap-3 explore:text-[0.85rem]"
         >
           <span>{t('explore.products.filter')}:</span>
-          <a
+          <Link
             aria-current="page"
             className="explore:border-b explore:border-stone-950 explore:text-stone-950 explore:no-underline"
-            href={`/${language}/tractors`}
+            params={{ lang: language }}
+            to="/$lang/tractors"
           >
             {t('explore.products.all')}
-          </a>
-          <a
+          </Link>
+          <Link
             className="explore:text-stone-950 explore:no-underline"
-            href={`/${language}/tractors?category=classic`}
+            params={{ lang: language }}
+            search={{ category: 'classic' }}
+            to="/$lang/tractors"
           >
             {t('explore.products.classics')}
-          </a>
-          <a
+          </Link>
+          <Link
             className="explore:text-stone-950 explore:no-underline"
-            href={`/${language}/tractors?category=autonomous`}
+            params={{ lang: language }}
+            search={{ category: 'autonomous' }}
+            to="/$lang/tractors"
           >
             {t('explore.products.autonomous')}
-          </a>
+          </Link>
         </nav>
       </div>
       <ul className="explore:mt-5 explore:grid explore:list-none explore:grid-cols-1 explore:gap-10 explore:p-0 explore:min-[500px]:grid-cols-2 explore:min-[1000px]:grid-cols-3">
         {products.map((product) => (
           <li className="explore:text-center" key={product.id}>
-            <a
+            <Link
               className="explore:block explore:text-stone-950 explore:no-underline explore:focus-visible:outline explore:focus-visible:outline-2 explore:focus-visible:outline-offset-4 explore:focus-visible:outline-[#ff5a55]"
-              href={`/${language}/tractors/${product.slug}?sku=${product.sku}`}
+              search={{ sku: product.sku }}
+              to={tractorPath(language, product.slug)}
             >
               <img
                 alt=""
@@ -85,7 +93,7 @@ export default function ProductGrid(props: Record<string, never>): JSX.Element {
               <span className="explore:mt-2 explore:block explore:text-[0.95rem]">
                 {formatPrice(product.startPrice)}
               </span>
-            </a>
+            </Link>
           </li>
         ))}
       </ul>

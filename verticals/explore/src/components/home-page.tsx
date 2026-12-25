@@ -1,4 +1,5 @@
 import { useModernI18n } from '@modern-js/plugin-i18n/runtime';
+import { Link } from '@modern-js/plugin-tanstack/runtime';
 import type { JSX } from 'react';
 
 import { responsiveImage, sizedImage, teasers } from '../tractor-data';
@@ -16,9 +17,10 @@ export default function HomePage(props: Record<string, never>): JSX.Element {
         data-modern-mf-expose="./HomePage"
       >
         {teasers.map((teaser) => (
-          <a
+          <Link
             className="explore:block explore:text-center explore:text-stone-900 explore:no-underline explore:focus-visible:outline explore:focus-visible:outline-2 explore:focus-visible:outline-offset-4 explore:focus-visible:outline-[#ff5a55]"
-            href={`/${language}/tractors`}
+            params={{ lang: language }}
+            to="/$lang/tractors"
             key={teaser.slug}
           >
             <img
@@ -34,7 +36,7 @@ export default function HomePage(props: Record<string, never>): JSX.Element {
             <span className="explore:mt-4 explore:block explore:text-[1rem]">
               {t(`explore.teasers.${teaser.slug}`)}
             </span>
-          </a>
+          </Link>
         ))}
       </main>
       <Recommendations />

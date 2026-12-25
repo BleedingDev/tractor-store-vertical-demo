@@ -12,6 +12,14 @@ export const productSlug = (name: string) =>
     .replaceAll(/[^a-z0-9]+/gu, '-')
     .replaceAll(/^-|-$/gu, '');
 
+// Routes owned by another vertical are missing from a remote's own route types,
+// so a remote links to them by path instead of by typed route pattern.
+export const tractorsPath = (language: string): string =>
+  `/${language}/tractors`;
+
+export const tractorPath = (language: string, slug: string): string =>
+  `${tractorsPath(language)}/${slug}`;
+
 const productImage = (sku: string) =>
   `https://blueprint.the-tractor.store/cdn/img/product/[size]/${sku}.webp`;
 
