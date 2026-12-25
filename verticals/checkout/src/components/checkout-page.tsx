@@ -1,5 +1,6 @@
 import { useModernI18n } from '@modern-js/plugin-i18n/runtime';
-import { Form, useNavigate } from '@modern-js/plugin-tanstack/runtime';
+import { Form, Link, useNavigate } from '@modern-js/plugin-tanstack/runtime';
+import { tractorsPath } from '@tractor-store-vertical-demo/shared-contracts/tractor-catalog';
 import type { FormEvent, JSX } from 'react';
 
 import { useCartLines } from '../cart-store';
@@ -84,12 +85,12 @@ export default function CheckoutCheckoutPage(
             <p className="checkout:m-0 checkout:text-stone-700">
               {t('checkout.cart.empty')}
             </p>
-            <a
+            <Link
               className="checkout:mt-6 checkout:inline-flex checkout:min-h-12 checkout:items-center checkout:justify-center checkout:rounded-full checkout:border checkout:border-stone-300 checkout:bg-white checkout:px-9 checkout:text-[0.9rem] checkout:font-bold checkout:uppercase checkout:tracking-[0.42em] checkout:text-stone-900 checkout:no-underline checkout:shadow-[0_0_14px_rgba(0,0,0,0.08)]"
-              href={`/${language}/tractors`}
+              to={tractorsPath(language)}
             >
               {t('checkout.actions.continueShopping')}
-            </a>
+            </Link>
           </div>
         )}
       </section>

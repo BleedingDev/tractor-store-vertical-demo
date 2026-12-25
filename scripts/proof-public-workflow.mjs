@@ -1,14 +1,11 @@
 #!/usr/bin/env node
+import { existsSync } from 'node:fs';
 import fs from 'node:fs/promises';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
 
 import { chromium, expect } from '@playwright/test';
 
-const workspaceRoot = path.resolve(
-  path.dirname(fileURLToPath(import.meta.url)),
-  '..'
-);
+const workspaceRoot = path.resolve(import.meta.dirname, '..');
 const defaultShellUrl =
   'https://tractor-store-vertical-demo-shell-super-app.edution.workers.dev';
 const defaultOut = path.join(
@@ -26,6 +23,29 @@ const product = {
   sku: 'AU-04-RD',
   slug: 'sapphire-sunworker-460r',
   variant: 'Sapphire Sunworker 460R',
+};
+const variantProduct = {
+  gridSku: 'CL-15-PI',
+  name: 'Fieldmaster Classic',
+  slug: 'fieldmaster-classic',
+  variantName: 'Sahara Dust',
+  variantSku: 'CL-15-SD',
+};
+const storefronts = {
+  cs: {
+    basket: 'Košík',
+    cartPath: '/cs/kosik',
+    language: 'cs',
+    machines: 'Stroje',
+    tractorsPath: '/cs/traktory',
+  },
+  en: {
+    basket: 'Basket',
+    cartPath: '/en/cart',
+    language: 'en',
+    machines: 'Machines',
+    tractorsPath: '/en/tractors',
+  },
 };
 
 function parseArgs(argv) {
@@ -73,7 +93,7 @@ async function writeEvidence(out, evidence) {
   await fs.writeFile(out, `${JSON.stringify(evidence, null, 2)}\n`);
 }
 
-async function findSystemChrome() {
+function findSystemChrome() {
   const candidates = [
     process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH,
     '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
@@ -84,14 +104,7 @@ async function findSystemChrome() {
     '/usr/bin/chromium-browser',
   ].filter(Boolean);
 
-  for (const candidate of candidates) {
-    try {
-      await fs.access(candidate);
-      return candidate;
-    } catch {
-      // Try the next candidate.
-    }
-  }
+  return candidates.find((candidate) => existsSync(candidate));
 }
 
 async function captureComputedStyle(locator, subject, route) {
@@ -99,7 +112,7 @@ async function captureComputedStyle(locator, subject, route) {
     const computed = window.getComputedStyle(element);
     return {
       display: computed.display,
-      opacity: Number.parseFloat(computed.opacity),
+      opacity: Number(computed.opacity),
       visibility: computed.visibility,
     };
   });
@@ -121,6 +134,80 @@ function passingControl(role, name, route) {
 
 function passingInteraction(type) {
   return { status: 'pass', type };
+}
+
+// performance.timeOrigin is fixed for the lifetime of a document, so it changes
+// exactly when a link reloads the page instead of navigating on the client.
+async function proveLinksKeepDocument(page, shellUrl, storefront) {
+  const { basket, cartPath, language, machines, tractorsPath } = storefront;
+  const productPath = `${tractorsPath}/${variantProduct.slug}`;
+  const boundary = (owner, expose) =>
+    page.locator(
+      `[data-modern-boundary-id="${owner}"][data-modern-mf-expose="./${expose}"]`
+    );
+  const header = boundary('explore', 'Header');
+  const productGrid = boundary('explore', 'ProductGrid');
+  const productPage = boundary('decide', 'ProductPage');
+  const cartPage = boundary('checkout', 'CartPage');
+  const visited = [];
+
+  await page.goto(joinUrl(shellUrl, `/${language}`), {
+    waitUntil: 'domcontentloaded',
+  });
+  const documentOrigin = await page.evaluate(() => performance.timeOrigin);
+  const expectSameDocument = async (step, url, content) => {
+    await expect(page).toHaveURL(joinUrl(shellUrl, url));
+    await expect(content).toBeVisible();
+    expect(
+      await page.evaluate(() => performance.timeOrigin),
+      `${language} ${step} reloaded the document`
+    ).toBe(documentOrigin);
+    visited.push({ route: url, step });
+  };
+
+  // A click before the remotes are interactive follows the plain href.
+  await page.waitForLoadState('networkidle');
+  await header.getByRole('link', { exact: true, name: machines }).click();
+  await expectSameDocument('header link', tractorsPath, productGrid);
+
+  await productGrid
+    .getByRole('link', { name: new RegExp(variantProduct.name, 'u') })
+    .click();
+  await expectSameDocument(
+    'grid link',
+    `${productPath}?sku=${variantProduct.gridSku}`,
+    productPage
+  );
+
+  await productPage
+    .getByRole('link', { exact: true, name: variantProduct.variantName })
+    .click();
+  await expectSameDocument(
+    'variant link',
+    `${productPath}?sku=${variantProduct.variantSku}`,
+    productPage
+  );
+
+  await page
+    .getByRole('link', { name: new RegExp(`^${basket} \\(`, 'u') })
+    .click();
+  await expectSameDocument('cart link', cartPath, cartPage);
+
+  await page.goBack();
+  await expectSameDocument(
+    'browser back',
+    `${productPath}?sku=${variantProduct.variantSku}`,
+    productPage
+  );
+  await page.goForward();
+  await expectSameDocument('browser forward', cartPath, cartPage);
+
+  return {
+    language,
+    status: 'pass',
+    steps: visited,
+    type: 'links-keep-document',
+  };
 }
 
 async function main() {
@@ -147,7 +234,7 @@ async function main() {
   };
 
   const browser = await chromium.launch({
-    executablePath: await findSystemChrome(),
+    executablePath: findSystemChrome(),
     headless: !args.headed,
   });
   const context = await browser.newContext({
@@ -157,6 +244,11 @@ async function main() {
   page.setDefaultTimeout(30_000);
 
   try {
+    evidence.assertions.push(
+      await proveLinksKeepDocument(page, shellUrl, storefronts.en),
+      await proveLinksKeepDocument(page, shellUrl, storefronts.cs)
+    );
+
     await page.goto(joinUrl(shellUrl, '/en/tractors'), {
       waitUntil: 'domcontentloaded',
     });
@@ -227,9 +319,7 @@ async function main() {
     evidence.ui.accessibility.controls.push(
       passingControl('link', 'Add to basket', productRoute)
     );
-    await page
-      .waitForLoadState('networkidle', { timeout: 10_000 })
-      .catch(() => undefined);
+    await page.waitForLoadState('networkidle');
     evidence.assertions.push({
       route: `/en/tractors/${product.slug}?sku=${product.sku}`,
       status: 'pass',
@@ -288,7 +378,7 @@ async function main() {
       passingControl('link', 'Checkout', cartRoute)
     );
     await checkoutLink.click();
-    await expect(page).toHaveURL(new RegExp('/en/checkout$', 'u'));
+    await expect(page).toHaveURL(/\/en\/checkout$/u);
     const checkoutPage = page.locator(
       '[data-modern-boundary-id="checkout"][data-modern-mf-expose="./CheckoutPage"]'
     );
@@ -330,7 +420,7 @@ async function main() {
     await deliveryAddressField.fill('100 Tractor Test Lane');
     await checkoutForm.click();
     await expect(page).toHaveURL(
-      new RegExp('/en/checkout/thank-you/tractor-[a-z0-9]+$', 'u')
+      /\/en\/checkout\/thank-you\/tractor-[a-z0-9]+$/u
     );
     const thanksPage = page.locator(
       '[data-modern-boundary-id="checkout"][data-modern-mf-expose="./ThanksPage"]'
@@ -395,9 +485,9 @@ async function main() {
     process.stdout.write(`Workflow proof passed: ${args.out}\n`);
   } catch (error) {
     const screenshot = args.out.replace(/\.json$/u, '.failure.png');
-    await page
-      .screenshot({ fullPage: true, path: screenshot })
-      .catch(() => undefined);
+    await Promise.allSettled([
+      page.screenshot({ fullPage: true, path: screenshot }),
+    ]);
     evidence.error = error instanceof Error ? error.message : String(error);
     evidence.finishedAt = new Date().toISOString();
     evidence.screenshot = screenshot;
@@ -410,9 +500,11 @@ async function main() {
   }
 }
 
-main().catch((error) => {
+try {
+  await main();
+} catch (error) {
   process.stderr.write(
     `${error instanceof Error ? error.stack : String(error)}\n`
   );
   process.exit(1);
-});
+}

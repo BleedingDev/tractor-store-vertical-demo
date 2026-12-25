@@ -8,6 +8,7 @@ export {
   productSlug,
   responsiveImage,
   sizedImage,
+  tractorPath,
 } from '@tractor-store-vertical-demo/shared-contracts/tractor-catalog';
 
 export const teasers = [

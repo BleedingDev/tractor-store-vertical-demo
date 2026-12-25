@@ -1,10 +1,12 @@
 import { useModernI18n } from '@modern-js/plugin-i18n/runtime';
+import { Link } from '@modern-js/plugin-tanstack/runtime';
 
 import {
   productRecommendations,
   recommendations,
   responsiveImage,
   sizedImage,
+  tractorPath,
 } from '../tractor-data';
 
 export interface RecommendationsProps {
@@ -34,9 +36,11 @@ export default function Recommendations({
               className="explore:min-[500px]:max-[999px]:[&:nth-child(4)]:hidden"
               key={item.sku}
             >
-              <a
+              <Link
                 className="explore:block explore:text-center explore:text-stone-900 explore:no-underline explore:focus-visible:outline explore:focus-visible:outline-2 explore:focus-visible:outline-offset-4 explore:focus-visible:outline-[#ff5a55]"
-                href={`/${language}/tractors/${item.slug}?sku=${item.sku}`}
+                aria-current={undefined}
+                search={{ sku: item.sku }}
+                to={tractorPath(language, item.slug)}
               >
                 <img
                   alt=""
@@ -51,7 +55,7 @@ export default function Recommendations({
                 <span className="explore:mt-5 explore:block explore:text-[1rem] explore:leading-tight">
                   {item.name}
                 </span>
-              </a>
+              </Link>
             </li>
           ))}
         </ul>
