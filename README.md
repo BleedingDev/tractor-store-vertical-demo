@@ -25,7 +25,8 @@ Zephyr deployments require both `ZE_CI_TOKEN` and `ZE_FAIL_BUILD=true`. Ordinary
 ```bash
 pnpm install
 pnpm check # every gate CI runs; also the pre-push hook
-pnpm build
+pnpm build # local compile into each app's dist
+pnpm node:build # Node release into each app's .output/node, from a clean commit
 ```
 
 Codex skill bodies are installed into `.codex/skills` by default. To skip that agent setup during install:
@@ -48,6 +49,8 @@ Build/deploy Cloudflare workers:
 pnpm cloudflare:build
 pnpm cloudflare:deploy
 ```
+
+Each app stages its Worker in `.output/cloudflare`.
 
 ## Notes
 

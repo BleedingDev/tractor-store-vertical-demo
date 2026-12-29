@@ -26,11 +26,11 @@
         "workerName": "tractor-store-vertical-demo-explore",
         "publicUrlEnv": "ULTRAMODERN_PUBLIC_URL_EXPLORE",
         "ssr": {
-          "workerEntry": ".output/server/index.mjs",
-          "workerManifest": ".output/server/modern-worker-manifest.json",
-          "effectBffBundle": ".output/worker/__modern_bff_effect.js",
-          "routeManifest": ".output/server/route.json",
-          "ssrBundle": ".output/worker/index.js",
+          "workerEntry": ".output/cloudflare/server/index.mjs",
+          "workerManifest": ".output/cloudflare/server/modern-worker-manifest.json",
+          "effectBffBundle": ".output/cloudflare/worker/__modern_bff_effect.js",
+          "routeManifest": ".output/cloudflare/server/route.json",
+          "ssrBundle": ".output/cloudflare/worker/index.js",
           "assetsBinding": "ASSETS"
         },
         "zephyr": {
@@ -77,11 +77,11 @@
         "workerName": "tractor-store-vertical-demo-decide",
         "publicUrlEnv": "ULTRAMODERN_PUBLIC_URL_DECIDE",
         "ssr": {
-          "workerEntry": ".output/server/index.mjs",
-          "workerManifest": ".output/server/modern-worker-manifest.json",
-          "effectBffBundle": ".output/worker/__modern_bff_effect.js",
-          "routeManifest": ".output/server/route.json",
-          "ssrBundle": ".output/worker/index.js",
+          "workerEntry": ".output/cloudflare/server/index.mjs",
+          "workerManifest": ".output/cloudflare/server/modern-worker-manifest.json",
+          "effectBffBundle": ".output/cloudflare/worker/__modern_bff_effect.js",
+          "routeManifest": ".output/cloudflare/server/route.json",
+          "ssrBundle": ".output/cloudflare/worker/index.js",
           "assetsBinding": "ASSETS"
         },
         "zephyr": {
@@ -128,11 +128,11 @@
         "workerName": "tractor-store-vertical-demo-checkout",
         "publicUrlEnv": "ULTRAMODERN_PUBLIC_URL_CHECKOUT",
         "ssr": {
-          "workerEntry": ".output/server/index.mjs",
-          "workerManifest": ".output/server/modern-worker-manifest.json",
-          "effectBffBundle": ".output/worker/__modern_bff_effect.js",
-          "routeManifest": ".output/server/route.json",
-          "ssrBundle": ".output/worker/index.js",
+          "workerEntry": ".output/cloudflare/server/index.mjs",
+          "workerManifest": ".output/cloudflare/server/modern-worker-manifest.json",
+          "effectBffBundle": ".output/cloudflare/worker/__modern_bff_effect.js",
+          "routeManifest": ".output/cloudflare/server/route.json",
+          "ssrBundle": ".output/cloudflare/worker/index.js",
           "assetsBinding": "ASSETS"
         },
         "zephyr": {

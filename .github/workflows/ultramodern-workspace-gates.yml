@@ -30,7 +30,7 @@ jobs:
           - name: Check
             command: pnpm check
           - name: Build
-            command: pnpm build
+            command: pnpm node:build
           - name: Cloudflare build
             command: pnpm cloudflare:build
     steps:
@@ -76,7 +76,7 @@ jobs:
       - name: Pack deployable Cloudflare output
         if: matrix.name == 'Cloudflare build'
         run: >-
-          tar -czf "$RUNNER_TEMP/tractor-cloudflare-output.tgz" apps/shell-super-app/.output verticals/explore/.output verticals/decide/.output verticals/checkout/.output
+          tar -czf "$RUNNER_TEMP/tractor-cloudflare-output.tgz" apps/shell-super-app/.output/cloudflare verticals/explore/.output/cloudflare verticals/decide/.output/cloudflare verticals/checkout/.output/cloudflare
 
       - name: Retain deployable Cloudflare output
         if: matrix.name == 'Cloudflare build'
