@@ -206,7 +206,6 @@ async function proveLinksKeepDocument(page, shellUrl, storefront) {
     language,
     status: 'pass',
     steps: visited,
-    type: 'links-keep-document',
   };
 }
 
@@ -221,6 +220,8 @@ async function main() {
     process.env.ULTRAMODERN_PUBLIC_URL_SHELL_SUPER_APP ?? defaultShellUrl;
   const evidence = {
     assertions: [],
+    // Links that must keep the document, separate from the shopping workflow.
+    linkNavigation: [],
     product,
     shellUrl,
     startedAt: new Date().toISOString(),
@@ -244,7 +245,7 @@ async function main() {
   page.setDefaultTimeout(30_000);
 
   try {
-    evidence.assertions.push(
+    evidence.linkNavigation.push(
       await proveLinksKeepDocument(page, shellUrl, storefronts.en),
       await proveLinksKeepDocument(page, shellUrl, storefronts.cs)
     );
