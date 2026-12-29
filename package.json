@@ -11,6 +11,7 @@
     "dev:decide": "pnpm --filter @tractor-store-vertical-demo/decide dev",
     "dev:checkout": "pnpm --filter @tractor-store-vertical-demo/checkout dev",
     "build": "ultramodern-create ultramodern typecheck --build packages/shared-contracts/tsconfig.json && ultramodern-create ultramodern typecheck --build packages/shared-design-tokens/tsconfig.json && ultramodern-create ultramodern typecheck --emit --project verticals/explore/tsconfig.json --skipLibCheck && ultramodern-create ultramodern typecheck --emit --project verticals/checkout/tsconfig.json --skipLibCheck && pnpm -r --filter \"./verticals/*\" run build && pnpm --filter \"./apps/shell-super-app\" run build && pnpm mf:types && pnpm performance:readiness",
+    "node:build": "ultramodern-create ultramodern typecheck --build packages/shared-contracts/tsconfig.json && ultramodern-create ultramodern typecheck --build packages/shared-design-tokens/tsconfig.json && ultramodern-create ultramodern typecheck --emit --project verticals/explore/tsconfig.json --skipLibCheck && ultramodern-create ultramodern typecheck --emit --project verticals/checkout/tsconfig.json --skipLibCheck && pnpm -r --filter \"./verticals/*\" run node:build && pnpm --filter \"./apps/shell-super-app\" run node:build && pnpm mf:types && pnpm performance:readiness",
     "format": "oxfmt .",
     "format:check": "oxfmt --check .",
     "lint": "oxlint apps verticals packages",

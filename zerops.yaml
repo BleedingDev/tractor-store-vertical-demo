@@ -11,8 +11,7 @@ zerops:
           curl https://mise.run | sh
           ~/.local/bin/mise install
           ~/.local/bin/mise exec -- pnpm install --frozen-lockfile
-          ~/.local/bin/mise exec -- pnpm --filter '@tractor-store-vertical-demo/shell-super-app' run build
-          ~/.local/bin/mise exec -- pnpm run zerops:materialize -- --app 'shell-super-app' --package '@tractor-store-vertical-demo/shell-super-app' --package-dir 'apps/shell-super-app'
+          ~/.local/bin/mise exec -- pnpm run zerops:materialize --app 'shell-super-app' --package '@tractor-store-vertical-demo/shell-super-app' --package-dir 'apps/shell-super-app'
           cp 'topology/reference-topology.json' '.zerops/runtime/shell-super-app/topology.json'
           cp 'topology/local-overlays/development.json' '.zerops/runtime/shell-super-app/local-overlay.json'
       deployFiles:
@@ -45,8 +44,7 @@ zerops:
           curl https://mise.run | sh
           ~/.local/bin/mise install
           ~/.local/bin/mise exec -- pnpm install --frozen-lockfile
-          ~/.local/bin/mise exec -- pnpm --filter '@tractor-store-vertical-demo/explore' run build
-          ~/.local/bin/mise exec -- pnpm run zerops:materialize -- --app 'explore' --package '@tractor-store-vertical-demo/explore' --package-dir 'verticals/explore'
+          ~/.local/bin/mise exec -- pnpm run zerops:materialize --app 'explore' --package '@tractor-store-vertical-demo/explore' --package-dir 'verticals/explore'
           cp 'topology/reference-topology.json' '.zerops/runtime/explore/topology.json'
           cp 'topology/local-overlays/development.json' '.zerops/runtime/explore/local-overlay.json'
       deployFiles:
@@ -79,8 +77,7 @@ zerops:
           curl https://mise.run | sh
           ~/.local/bin/mise install
           ~/.local/bin/mise exec -- pnpm install --frozen-lockfile
-          ~/.local/bin/mise exec -- pnpm --filter '@tractor-store-vertical-demo/decide' run build
-          ~/.local/bin/mise exec -- pnpm run zerops:materialize -- --app 'decide' --package '@tractor-store-vertical-demo/decide' --package-dir 'verticals/decide'
+          ~/.local/bin/mise exec -- pnpm run zerops:materialize --app 'decide' --package '@tractor-store-vertical-demo/decide' --package-dir 'verticals/decide'
           cp 'topology/reference-topology.json' '.zerops/runtime/decide/topology.json'
           cp 'topology/local-overlays/development.json' '.zerops/runtime/decide/local-overlay.json'
       deployFiles:
@@ -113,8 +110,7 @@ zerops:
           curl https://mise.run | sh
           ~/.local/bin/mise install
           ~/.local/bin/mise exec -- pnpm install --frozen-lockfile
-          ~/.local/bin/mise exec -- pnpm --filter '@tractor-store-vertical-demo/checkout' run build
-          ~/.local/bin/mise exec -- pnpm run zerops:materialize -- --app 'checkout' --package '@tractor-store-vertical-demo/checkout' --package-dir 'verticals/checkout'
+          ~/.local/bin/mise exec -- pnpm run zerops:materialize --app 'checkout' --package '@tractor-store-vertical-demo/checkout' --package-dir 'verticals/checkout'
           cp 'topology/reference-topology.json' '.zerops/runtime/checkout/topology.json'
           cp 'topology/local-overlays/development.json' '.zerops/runtime/checkout/local-overlay.json'
       deployFiles:
