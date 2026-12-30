@@ -107,15 +107,21 @@ function findSystemChrome() {
   return candidates.find((candidate) => existsSync(candidate));
 }
 
+// The live component replaces its server-rendered fragment once it has loaded.
+// A replaced element has no computed style, so sample the one still on the page.
 async function captureComputedStyle(locator, subject, route) {
-  const style = await locator.evaluate((element) => {
-    const computed = window.getComputedStyle(element);
-    return {
-      display: computed.display,
-      opacity: Number(computed.opacity),
-      visibility: computed.visibility,
-    };
-  });
+  let style;
+  await expect(async () => {
+    style = await locator.evaluate((element) => {
+      const computed = window.getComputedStyle(element);
+      return {
+        display: computed.display,
+        opacity: Number(computed.opacity),
+        visibility: computed.visibility,
+      };
+    });
+    expect(style.display).not.toBe('');
+  }).toPass({ timeout: 30_000 });
   return { ...style, route, subject };
 }
 
