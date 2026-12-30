@@ -8,8 +8,8 @@
     "sourceRevision": "workspace",
     "unitId": "tractor-store-vertical-demo/checkout",
     "version": "0.1.0",
-    "buildMarker": "73a3e77945d9fffd",
-    "build": "73a3e77945d9fffd"
+    "buildMarker": "e02a4c59bdb002f5",
+    "build": "e02a4c59bdb002f5"
   },
   "kind": "ultramodern-build-artifact",
   "schemaVersion": 2,
@@ -23,8 +23,8 @@
       "sourceRevision": "workspace",
       "unitId": "tractor-store-vertical-demo/checkout",
       "version": "0.1.0",
-      "buildMarker": "73a3e77945d9fffd",
-      "build": "73a3e77945d9fffd",
+      "buildMarker": "e02a4c59bdb002f5",
+      "build": "e02a4c59bdb002f5",
       "surface": "api"
     },
     "ui": {
@@ -36,22 +36,22 @@
       "sourceRevision": "workspace",
       "unitId": "tractor-store-vertical-demo/checkout",
       "version": "0.1.0",
-      "buildMarker": "73a3e77945d9fffd",
-      "build": "73a3e77945d9fffd",
+      "buildMarker": "e02a4c59bdb002f5",
+      "build": "e02a4c59bdb002f5",
       "surface": "ui",
       "rendererIdentity": {
         "renderer": "react",
         "appId": "checkout",
         "entryName": "index",
         "protocolVersion": 1,
-        "buildId": "73a3e77945d9fffd"
+        "buildId": "e02a4c59bdb002f5"
       },
       "rendererProfile": {
         "renderer": "react",
         "protocolVersion": 1,
         "compiler": {
           "name": "@rsbuild/plugin-react",
-          "version": "2.1.1"
+          "version": "2.1.2"
         },
         "hydration": {
           "name": "react-dom",
